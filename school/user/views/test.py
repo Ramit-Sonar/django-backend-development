@@ -1,10 +1,9 @@
+from django.shortcuts import render
 from django.http import HttpResponse
-import pdb
 
 def test(request):
-    pdb.set_trace()
     try:
-        return HttpResponse("Hello World!")
+        return render(request, "user/test.html")
 
     except Exception as err:
         return HttpResponse(f"Error: {err}")
