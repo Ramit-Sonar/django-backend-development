@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 
 def login_user(request):
 
@@ -7,13 +7,13 @@ def login_user(request):
         password = request.POST.get("password")
 
         if username == "ramit" and password == "1234":
-            return render(request, "user/login.html", {
-                "message": "Login successful!"
-            })
+            return redirect("/user/login/?message=Login+successful!")
 
         else:
-            return render(request, "user/login.html", {
-                "message": "Invalid username or password!"
-            })
+            return redirect("/user/login/?message=Invalid+username+or+password!")
 
-    return render(request, "user/login.html")
+    message = request.GET.get("message")
+
+    return render(request, "user/login.html", {
+        "message": message
+    })
