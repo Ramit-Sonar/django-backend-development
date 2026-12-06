@@ -6,9 +6,12 @@ def login_user(request):
         username = request.POST.get("username")
         password = request.POST.get("password")
 
+        # Print submitted data in terminal
+        print("Username:", username)
+        print("Password:", password)
+
         if username == "ramit" and password == "1234":
             return redirect("/user/login/?message=Login+successful!")
-
         else:
             return redirect("/user/login/?message=Invalid+username+or+password!")
 
