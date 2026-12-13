@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard</title>
+</head>
+<body>
+
+    <h1>Student Dashboard</h1>
+
+    <h2>Welcome!</h2>
+    <p>You have successfully logged in.</p>
+
+    <h3>My Information</h3>
+    <p>Name: {{ request.user.first_name }} {{ request.user.last_name }}</p>
+    <p>Username: {{ request.user.username }}</p>
+    <p>Email: {{ request.user.email }}</p>
+
+    <h3>Dashboard Menu</h3>
+    <ul>
+        <li><a href="#">My Profile</a></li>
+        <li><a href="#">My Courses</a></li>
+        <li><a href="#">Assignments</a></li>
+        <li><a href="#">Results</a></li>
+    </ul>
+
+    <a href="/user/login/">Logout</a>
+
+</body>
+</html>
