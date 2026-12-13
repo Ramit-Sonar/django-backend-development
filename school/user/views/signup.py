@@ -2,6 +2,7 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth.models import User
 
+
 def register_user(request):
 
     if request.method == "POST":
@@ -32,8 +33,8 @@ def register_user(request):
                 "message": "Email already registered!"
             })
 
-        # Save user in database
-        User.objects.create_user(
+        # Insert user into database
+        user = User.objects.create_user(
             first_name=first_name,
             last_name=last_name,
             email=email,
@@ -41,8 +42,7 @@ def register_user(request):
             password=password
         )
 
-        return render(request, "user/signup.html", {
-            "message": "Registration successful!"
-        })
+        # Redirect after successful registration
+        return redirect("login")
 
     return render(request, "user/signup.html")
